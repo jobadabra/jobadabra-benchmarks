@@ -1,0 +1,120 @@
+{
+ "seed": "week-2026-W48",
+ "source": "career-ops templates/portals.example.yml (career-ops-v1.38.0)",
+ "pickedAt": "2026-11-23T17:30:03.366Z",
+ "per": {
+  "greenhouse": 2,
+  "ashby": 2,
+  "lever": 1,
+  "workable": 1
+ },
+ "picks": [
+  {
+   "id": 264801,
+   "platform": "greenhouse",
+   "company": "huntress",
+   "host": "job-boards.greenhouse.io",
+   "title": "Senior Phishing Tradecraft Researcher",
+   "location": "United States of America",
+   "url": "https://job-boards.greenhouse.io/huntress/jobs/8014354003"
+  },
+  {
+   "id": 264802,
+   "platform": "greenhouse",
+   "company": "isomorphiclabs",
+   "host": "job-boards.greenhouse.io",
+   "title": "Head of External Drug Discovery Operations, London",
+   "location": "London",
+   "url": "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6222901004"
+  },
+  {
+   "id": 264803,
+   "platform": "ashby",
+   "company": "1password",
+   "host": "jobs.ashbyhq.com",
+   "title": "Sr Product Designer (Apono)",
+   "location": "Tel Aviv, Israel",
+   "url": "https://jobs.ashbyhq.com/1password/420396fb-c0d2-40bf-8f31-729a27a815f1/application"
+  },
+  {
+   "id": 264804,
+   "platform": "ashby",
+   "company": "workos",
+   "host": "jobs.ashbyhq.com",
+   "title": "Account Manager",
+   "location": "United States & Canada",
+   "url": "https://jobs.ashbyhq.com/workos/821bcec6-7149-47fb-93a4-49cee4aaae74/application"
+  },
+  {
+   "id": 264805,
+   "platform": "lever",
+   "company": "deuna",
+   "host": "jobs.lever.co",
+   "title": "Head of Finance",
+   "location": "Ciudad de México, Mexico",
+   "url": "https://jobs.lever.co/deuna/e7fa7bdc-05c1-4ae7-a772-4187e171720a/apply"
+  },
+  {
+   "id": 264806,
+   "platform": "greenhouse",
+   "company": "contentful",
+   "host": "job-boards.greenhouse.io",
+   "title": "Enterprise Account Executive DACH (f/m/d)",
+   "location": "Munich, Bavaria, Germany",
+   "url": "https://job-boards.greenhouse.io/contentful/jobs/8330477",
+   "fillsFor": "workable"
+  }
+ ],
+ "skipped": [
+  {
+   "ats": "greenhouse",
+   "slug": "ada",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "greenhouse",
+   "slug": "humeai",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "lever",
+   "slug": "pigment",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "lever",
+   "slug": "mistral",
+   "why": "feed: HTTP 404"
+  },
+  {
+   "ats": "workable",
+   "slug": "toggl",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "workable",
+   "slug": "huggingface",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "workable",
+   "slug": "doist",
+   "why": "no open postings"
+  },
+  {
+   "ats": "workable",
+   "slug": "semios",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "workable",
+   "slug": "platzi",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "greenhouse",
+   "slug": "runwayml",
+   "why": "feed: HTTP 404"
+  }
+ ]
+}
