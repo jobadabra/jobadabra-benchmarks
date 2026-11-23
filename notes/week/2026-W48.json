@@ -1,0 +1,43 @@
+{
+ "at": "2026-11-23T17:50:42.040Z",
+ "round": "week-2026-W48",
+ "build": "a80a6dd",
+ "tools": {
+  "browser-use": 79,
+  "extension": 85.3,
+  "nanobrowser": 32.8,
+  "stagehand": 37.3
+ },
+ "forms": {
+  "264801": {
+   "score": 100,
+   "wrong": 0,
+   "empty": 0
+  },
+  "264802": {
+   "score": 81.8,
+   "wrong": 0,
+   "empty": 2
+  },
+  "264803": {
+   "score": 80,
+   "wrong": 0,
+   "empty": 4
+  },
+  "264804": {
+   "score": 85.7,
+   "wrong": 0,
+   "empty": 1
+  },
+  "264805": {
+   "score": 66.7,
+   "wrong": 0,
+   "empty": 4
+  },
+  "264806": {
+   "score": 100,
+   "wrong": 0,
+   "empty": 0
+  }
+ }
+}
