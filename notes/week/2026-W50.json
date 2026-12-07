@@ -1,0 +1,41 @@
+{
+ "at": "2026-12-07T18:53:11.498Z",
+ "round": "week-2026-W50",
+ "build": "b328a70",
+ "tools": {
+  "browser-use": 0,
+  "extension": 93.6,
+  "nanobrowser": 0,
+  "stagehand": 0
+ },
+ "missingForms": {
+  "265002": "site-ledger: job-boards.greenhouse.io is not visited: it showed a block page at 18:52 today (bot check), so it rests until tomorrow. Counted from the machine-wide ledger (/home/runner/work/jobadabra-benchmarks/jobadabra-benchmarks/ledger); the owner can allow it with JOBADABRA_SITE_LIMIT_OVERRIDE=jo"
+ },
+ "forms": {
+  "265001": {
+   "score": 93.3,
+   "wrong": 0,
+   "empty": 1
+  },
+  "265003": {
+   "score": 85.7,
+   "wrong": 0,
+   "empty": 1
+  },
+  "265004": {
+   "score": 87.5,
+   "wrong": 0,
+   "empty": 1
+  },
+  "265005": {
+   "score": null,
+   "wrong": 0,
+   "empty": 0
+  },
+  "265006": {
+   "score": 100,
+   "wrong": 0,
+   "empty": 0
+  }
+ }
+}
