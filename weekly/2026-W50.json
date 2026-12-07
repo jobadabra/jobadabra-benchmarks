@@ -1,0 +1,231 @@
+{
+ "seed": "week-2026-W50",
+ "source": "career-ops templates/portals.example.yml (career-ops-v1.38.0)",
+ "pickedAt": "2026-12-07T18:36:00.290Z",
+ "per": {
+  "greenhouse": 2,
+  "ashby": 2,
+  "lever": 1,
+  "workable": 1
+ },
+ "picks": [
+  {
+   "id": 265001,
+   "platform": "greenhouse",
+   "company": "bugcrowd",
+   "host": "boards.greenhouse.io",
+   "title": "Customer Experience Manager II (CEM II) - Federal ",
+   "location": "Remote - US",
+   "url": "https://boards.greenhouse.io/bugcrowd/jobs/8142162?gh_jid=8142162"
+  },
+  {
+   "id": 265002,
+   "platform": "greenhouse",
+   "company": "gleanwork",
+   "host": "job-boards.greenhouse.io",
+   "title": "Product Manager, AI",
+   "location": "San Francisco Bay Area",
+   "url": "https://job-boards.greenhouse.io/gleanwork/jobs/4525519005"
+  },
+  {
+   "id": 265003,
+   "platform": "ashby",
+   "company": "simetrik",
+   "host": "jobs.ashbyhq.com",
+   "title": "Customer Success Manager - SMB BR",
+   "location": "Brazil",
+   "url": "https://jobs.ashbyhq.com/simetrik/9f56bdfd-0a45-497f-9bb9-6162a3ddfa91/application"
+  },
+  {
+   "id": 265004,
+   "platform": "ashby",
+   "company": "clerk",
+   "host": "jobs.ashbyhq.com",
+   "title": "Product Designer",
+   "location": "Remote",
+   "url": "https://jobs.ashbyhq.com/Clerk/7635ac5c-bb36-48aa-a572-e467eb9ab429/application"
+  },
+  {
+   "id": 265005,
+   "platform": "greenhouse",
+   "company": "traderepublicbank",
+   "host": "traderepublic.com",
+   "title": "Senior Financial Accountant",
+   "location": "Headquarter",
+   "url": "https://traderepublic.com/en-de/about?jobId=7503965003&gh_jid=7503965003",
+   "fillsFor": "lever"
+  },
+  {
+   "id": 265006,
+   "platform": "greenhouse",
+   "company": "boomilp",
+   "host": "job-boards.greenhouse.io",
+   "title": "Sales Development Representative (Arabic Speaking) - Barcelona Hybrid",
+   "location": "Spain",
+   "url": "https://job-boards.greenhouse.io/boomilp/jobs/6278327004",
+   "fillsFor": "workable"
+  }
+ ],
+ "skipped": [
+  {
+   "ats": "ashby",
+   "slug": "glacis-ai",
+   "why": "no open postings"
+  },
+  {
+   "ats": "ashby",
+   "slug": "lakera.ai",
+   "why": "no open postings"
+  },
+  {
+   "ats": "ashby",
+   "slug": "pleo",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "ashby",
+   "slug": "1password",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "ashby",
+   "slug": "sierra",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "lever",
+   "slug": "contentsquare",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "lever",
+   "slug": "spotify",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "lever",
+   "slug": "qonto",
+   "why": "no open postings"
+  },
+  {
+   "ats": "lever",
+   "slug": "deuna",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "lever",
+   "slug": "tinybird",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "lever",
+   "slug": "pigment",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "lever",
+   "slug": "coalfire",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "lever",
+   "slug": "sanctuary",
+   "why": "feed: HTTP 404"
+  },
+  {
+   "ats": "lever",
+   "slug": "getir",
+   "why": "feed: HTTP 404"
+  },
+  {
+   "ats": "lever",
+   "slug": "mistral",
+   "why": "feed: HTTP 404"
+  },
+  {
+   "ats": "lever",
+   "slug": "diabolocom",
+   "why": "feed: HTTP 404"
+  },
+  {
+   "ats": "lever",
+   "slug": "dlocal",
+   "why": "no open postings"
+  },
+  {
+   "ats": "lever",
+   "slug": "palantir",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "lever",
+   "slug": "yuno",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "lever",
+   "slug": "sophos",
+   "why": "no open postings"
+  },
+  {
+   "ats": "lever",
+   "slug": "clarity-ai",
+   "why": "feed: HTTP 404"
+  },
+  {
+   "ats": "workable",
+   "slug": "huggingface",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "workable",
+   "slug": "semios",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "workable",
+   "slug": "platzi",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "workable",
+   "slug": "doist",
+   "why": "no open postings"
+  },
+  {
+   "ats": "workable",
+   "slug": "toggl",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "greenhouse",
+   "slug": "bishopfox",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "greenhouse",
+   "slug": "anthropic",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "greenhouse",
+   "slug": "arizeai",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "greenhouse",
+   "slug": "hellofresh",
+   "why": "tested or fixed on before"
+  },
+  {
+   "ats": "greenhouse",
+   "slug": "runwayml",
+   "why": "feed: HTTP 404"
+  },
+  {
+   "ats": "greenhouse",
+   "slug": "praetorian",
+   "why": "tested or fixed on before"
+  }
+ ]
+}
