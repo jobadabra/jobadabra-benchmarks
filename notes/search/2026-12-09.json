@@ -1,0 +1,83 @@
+{
+ "round": "2026-12-09",
+ "build": "7fa851d",
+ "tiers": "app",
+ "engines": {
+  "claude": 1248
+ },
+ "tools": {
+  "ours": {
+   "relevant": 394,
+   "found": 584
+  },
+  "eures": {
+   "relevant": 74,
+   "found": 426
+  },
+  "jooble": {
+   "relevant": 238,
+   "found": 641
+  },
+  "jobspy": {
+   "relevant": 115,
+   "found": 231
+  },
+  "adzuna": {
+   "relevant": 9,
+   "found": 11
+  }
+ },
+ "personas": {
+  "1": {
+   "label": "Truck Driver (Class CE) · Sofia",
+   "relevant": 22,
+   "found": 29
+  },
+  "2": {
+   "label": "HR Generalist · Cluj-Napoca",
+   "relevant": 25,
+   "found": 27
+  },
+  "3": {
+   "label": "Carpenter · Brussels",
+   "relevant": 0,
+   "found": 11
+  },
+  "4": {
+   "label": "Warehouse Operator · Zurich",
+   "relevant": 42,
+   "found": 46
+  },
+  "5": {
+   "label": "Chef de Partie · Krakow",
+   "relevant": 29,
+   "found": 39
+  },
+  "6": {
+   "label": "Digital Marketing Manager · Zagreb",
+   "relevant": 6,
+   "found": 12
+  },
+  "7": {
+   "label": "Customer Support Agent · Stockholm",
+   "relevant": 48,
+   "found": 91
+  },
+  "8": {
+   "label": "Data Analyst · Nuremberg",
+   "relevant": 54,
+   "found": 125
+  },
+  "9": {
+   "label": "Software Engineer · Helsinki",
+   "relevant": 118,
+   "found": 143
+  },
+  "10": {
+   "label": "UX Designer · Lisbon",
+   "relevant": 50,
+   "found": 61
+  }
+ },
+ "rivalsOff": true
+}
