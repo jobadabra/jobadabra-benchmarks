@@ -1,78 +1,82 @@
 {
  "round": "2026-12-12",
- "build": "2352095",
+ "build": "b2e555a",
  "tiers": "app",
  "engines": {
-  "claude": 1296
+  "claude": 1243
  },
  "tools": {
   "ours": {
-   "relevant": 432,
-   "found": 631
-  },
-  "jobspy": {
-   "relevant": 122,
-   "found": 219
+   "relevant": 369,
+   "found": 508
   },
   "eures": {
-   "relevant": 71,
-   "found": 430
+   "relevant": 11,
+   "found": 40
   },
   "jooble": {
-   "relevant": 217,
-   "found": 694
+   "relevant": 210,
+   "found": 693
+  },
+  "jobspy": {
+   "relevant": 128,
+   "found": 213
+  },
+  "adzuna": {
+   "relevant": 10,
+   "found": 14
   }
  },
  "personas": {
   "1": {
    "label": "Truck Driver (Class CE) · Sofia",
-   "relevant": 21,
-   "found": 26
+   "relevant": 20,
+   "found": 21
   },
   "2": {
    "label": "HR Generalist · Cluj-Napoca",
-   "relevant": 23,
-   "found": 25
+   "relevant": 21,
+   "found": 24
   },
   "3": {
    "label": "Carpenter · Brussels",
-   "relevant": 1,
-   "found": 24
+   "relevant": 0,
+   "found": 5
   },
   "4": {
    "label": "Warehouse Operator · Zurich",
-   "relevant": 80,
-   "found": 111
+   "relevant": 51,
+   "found": 74
   },
   "5": {
    "label": "Chef de Partie · Krakow",
-   "relevant": 24,
-   "found": 33
+   "relevant": 14,
+   "found": 14
   },
   "6": {
    "label": "Digital Marketing Manager · Zagreb",
-   "relevant": 6,
-   "found": 11
+   "relevant": 9,
+   "found": 13
   },
   "7": {
    "label": "Customer Support Agent · Stockholm",
-   "relevant": 55,
-   "found": 98
+   "relevant": 34,
+   "found": 57
   },
   "8": {
    "label": "Data Analyst · Nuremberg",
-   "relevant": 32,
-   "found": 76
+   "relevant": 30,
+   "found": 66
   },
   "9": {
    "label": "Software Engineer · Helsinki",
-   "relevant": 149,
-   "found": 177
+   "relevant": 138,
+   "found": 162
   },
   "10": {
    "label": "UX Designer · Lisbon",
-   "relevant": 41,
-   "found": 50
+   "relevant": 52,
+   "found": 72
   }
  },
  "rivalsOff": true
