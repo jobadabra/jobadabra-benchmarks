@@ -1,0 +1,55 @@
+{
+ "at": "2026-12-12T21:50:32.577Z",
+ "round": "fixed",
+ "build": "b2e555a",
+ "tools": {
+  "browser-use": 85.7,
+  "extension": 72.1,
+  "nanobrowser": 45.6,
+  "stagehand": 43.2
+ },
+ "setChanges": [
+  {
+   "from": "106",
+   "to": "107",
+   "at": "2026-11-12"
+  }
+ ],
+ "rivalsSince": "2026-10-27",
+ "missingForms": {
+  "103": "site-ledger: jobs.ashbyhq.com is not visited: it showed a block page at 21:42 today (bot check), so it rests until tomorrow. Counted from the machine-wide ledger (/home/runner/work/jobadabra-benchmarks/jobadabra-benchmarks/ledger); the owner can allow it with JOBADABRA_SITE_LIMIT_OVERRIDE=jobs.ashby",
+  "104": "site-ledger: jobs.ashbyhq.com is not visited: it showed a block page at 21:43 today (bot check), so it rests until tomorrow. Counted from the machine-wide ledger (/home/runner/work/jobadabra-benchmarks/jobadabra-benchmarks/ledger); the owner can allow it with JOBADABRA_SITE_LIMIT_OVERRIDE=jobs.ashby"
+ },
+ "forms": {
+  "101": {
+   "score": 100,
+   "wrong": 0,
+   "empty": 0
+  },
+  "102": {
+   "score": 0,
+   "wrong": 0,
+   "empty": 33
+  },
+  "103": {
+   "score": 78.1,
+   "wrong": 2,
+   "empty": 5
+  },
+  "104": {
+   "score": 100,
+   "wrong": 0,
+   "empty": 0
+  },
+  "105": {
+   "score": 100,
+   "wrong": 0,
+   "empty": 0
+  },
+  "107": {
+   "score": null,
+   "wrong": 0,
+   "empty": 0
+  }
+ }
+}
