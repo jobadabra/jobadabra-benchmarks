@@ -25,7 +25,9 @@
    "host": "job-boards.greenhouse.io",
    "title": "Software Engineer, Cloud Infrastructure",
    "location": "North America",
-   "url": "https://job-boards.greenhouse.io/safariai/jobs/5233682007"
+   "url": "https://job-boards.greenhouse.io/safariai/jobs/5233682007",
+   "retired": "2026-12-15",
+   "why": "the posting was taken down on 9 Dec 2026, and the company's whole board with it: job-boards.greenhouse.io/safariai/jobs/5233682007 redirects to ?error=true and the board's feed answers 404 (fixed rounds 48392923843 run 3 and 49029595611: 0 fields). The rivals' frozen rows of 102 (rounds/fixed/102) stay; ours runs 108 instead"
   },
   {
    "id": 103,
@@ -75,7 +77,33 @@
    "url": "https://apply.workable.com/semios/j/4708134E21/apply/",
    "replaces": 106,
    "addedAt": "2026-11-12",
-   "how": "seeded draw (seed fixed-106-2026-11-12, pick-forms' shuffle) among semios' open postings: the career-ops list holds no other Workable company we have not tested (toggl, huggingface, platzi, semios are excluded, doist has no open postings)"
+   "how": "seeded draw (seed fixed-106-2026-11-12, pick-forms' shuffle) among semios' open postings: the career-ops list holds no other Workable company we have not tested (toggl, huggingface, platzi, semios are excluded, doist has no open postings)",
+   "retired": "2026-12-15",
+   "why": "the posting was taken down: apply.workable.com/semios/j/4708134E21 redirects to ?not_found=true (0 fields in every fixed round since 6 Dec 2026 at the latest). Ours runs 109 instead"
+  },
+  {
+   "id": 108,
+   "platform": "greenhouse",
+   "company": "polyai",
+   "host": "job-boards.eu.greenhouse.io",
+   "title": "CX Advisor (Evergreen)",
+   "location": "EMEA and North America",
+   "url": "https://job-boards.eu.greenhouse.io/polyai/jobs/5047756101",
+   "replaces": 102,
+   "addedAt": "2026-12-15",
+   "how": "pick-forms.mjs, seed fixed-102-2026-12-15, greenhouse=1, the pinned career-ops list minus every company tested before (tools/excluded.sh)"
+  },
+  {
+   "id": 109,
+   "platform": "workable",
+   "company": "semios",
+   "host": "apply.workable.com",
+   "title": "Prep Assembly Technician-Seasonal-Bakersfield, CA",
+   "location": "Bakersfield, United States",
+   "url": "https://apply.workable.com/semios/j/FADFD5AA6F/apply/",
+   "replaces": 107,
+   "addedAt": "2026-12-15",
+   "how": "seeded draw (seed fixed-107-2026-12-15, pick-forms' shuffle) among semios' open postings: the career-ops list still holds no other Workable company we have not tested"
   }
  ],
  "skipped": [

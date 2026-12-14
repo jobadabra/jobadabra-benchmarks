@@ -1,11 +1,13 @@
 """Guards the EURES rival's place (Gitar on benchmarks#12, 2 Nov 2026): a job in another town of the same NUTS-2 region must not be kept, and each kept row's place is built from its own codes.
 Run: python3 -m unittest search-bench/test_rivals_eures.py. A fake `post` stands in for the EURES API: no network."""
+import io
 import json
 import os
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rivals  # noqa: E402
@@ -110,6 +112,36 @@ class NotServed(unittest.TestCase):
             subprocess.run([sys.executable, '-I', os.path.join(here, 'rivals.py'), 'adzuna', personas, '1', out], check=True, capture_output=True)
             self.assertIsNone(json.load(open(out)))
             self.assertTrue(json.load(open(out.replace('.json', '.meta.json')))['notServed'])
+
+
+class AskAgain(unittest.TestCase):
+    # Why (12 Dec 2026, round 49036657241): EURES answered 400 once for 6 of 10 people and the round was red; a refusal or a slow-down is still never asked again.
+    def answers(self, *codes, headers=None):
+        asked = []
+
+        def urlopen(req, timeout=0):
+            code = codes[len(asked)]
+            asked.append(code)
+            if code != 200:
+                raise rivals.urllib.error.HTTPError('https://x', code, 'no', headers or {}, None)
+            return io.BytesIO(b'{"ok": 1}')
+        return asked, mock.patch.object(rivals.urllib.request, 'urlopen', urlopen), mock.patch.object(rivals.time, 'sleep', lambda s: None)
+
+    def test_a_passing_error_is_asked_again_at_most_twice(self):
+        asked, opened, slept = self.answers(400, 502, 200)
+        with opened, slept:
+            self.assertEqual(rivals.read('x'), {'ok': 1})
+        asked, opened, slept = self.answers(503, 503, 503)
+        with opened, slept, self.assertRaises(rivals.urllib.error.HTTPError):
+            rivals.read('x')
+        self.assertEqual(len(asked), 3)
+
+    def test_a_refusal_or_a_named_wait_is_never_asked_again(self):
+        for code, headers in ((401, None), (403, None), (429, None), (503, {'Retry-After': '60'})):
+            asked, opened, slept = self.answers(code, 200, headers=headers)
+            with opened, slept, self.assertRaises(rivals.urllib.error.HTTPError):
+                rivals.read('x')
+            self.assertEqual(asked, [code])
 
 
 if __name__ == '__main__':

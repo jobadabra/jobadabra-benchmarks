@@ -6,7 +6,7 @@
 // --first-id: a weekly set numbers its forms from its own range (YYWW × 100 + 1, e.g. 264501 for 2026-W45), so a form id names one form across all rounds.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-import {draw} from './lib/draw.mjs';
+import {draw} from './lib/draw.mjs'; import {FEEDS} from './lib/feeds.mjs';
 
 const [portalsFile, excludedFile, outFile] = process.argv.slice(2);
 const arg = (name, dflt) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : dflt; };
@@ -35,16 +35,10 @@ for (const line of fs.readFileSync(portalsFile, 'utf8').split('\n')) {
   }
 }
 
-// Each ATS's public postings feed: [{title, location, url}] (the apply form's address).
-const FEEDS = {
-  greenhouse: async s => (await j(`https://boards-api.greenhouse.io/v1/boards/${s}/jobs`)).jobs.map(p => ({title: p.title, location: p.location?.name || '', url: p.absolute_url})),
-  ashby: async s => (await j(`https://api.ashbyhq.com/posting-api/job-board/${s}`)).jobs.filter(p => p.isListed !== false).map(p => ({title: p.title, location: p.location || '', url: `${p.jobUrl}/application`})),
-  lever: async s => (await j(`https://api.lever.co/v0/postings/${s}?mode=json`)).map(p => ({title: p.text, location: p.categories?.location || '', url: `${p.hostedUrl}/apply`})),
-  workable: async s => (await j(`https://apply.workable.com/api/v1/widget/accounts/${s}`)).jobs.map(p => ({title: p.title, location: [p.city, p.country].filter(Boolean).join(', '), url: `https://apply.workable.com/${s}/j/${p.shortcode}/apply/`})),
-};
-async function j(url) { const r = await fetch(url, {headers: {accept: 'application/json'}}); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }
+// Only listed postings are drawn (an unlisted one may close any day).
+const LISTED = Object.fromEntries(Object.entries(FEEDS).map(([ats, read]) => [ats, async slug => (await read(slug)).filter(p => p.listed !== false).map(({listed, ...p}) => p)]));
 
-const {picks, skipped} = await draw({companies, excluded, per: PER, feeds: FEEDS, shuffled, first: FIRST});
+const {picks, skipped} = await draw({companies, excluded, per: PER, feeds: LISTED, shuffled, first: FIRST});
 const out = {seed: SEED, source: 'career-ops templates/portals.example.yml (career-ops-v1.38.0)', pickedAt: new Date().toISOString(), per: PER, picks, skipped: skipped.map(({key, ...s}) => s)};
 fs.writeFileSync(outFile, JSON.stringify(out, null, 1) + '\n');
 console.log(JSON.stringify(picks.map(p => `${p.platform} ${p.company}: ${p.title} (${p.location})`), null, 1), `\nskipped ${skipped.length}`);

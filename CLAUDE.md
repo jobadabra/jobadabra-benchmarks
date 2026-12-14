@@ -4,7 +4,7 @@ Two benchmarks in one repo (owner, 27 Oct 2026): form filling at the root (`run.
 Public page: jobadabra.top/benchmark (site repo `jobadabra-web`); the full runs stay on /admin.
 
 - **The fair round is the one score every filling fix is judged by** (owner via 6e, 27 Oct 2026: "Yes: fixed set + weekly new set"):
-  - **Fixed set:** the 6 forms of run 40440347913 (`forms-objective.json`). A fix is measured before/after on it, by hand on CI
+  - **Fixed set:** the 6 forms of run 40440347913 (`forms-objective.json`). A form whose job was taken down is not visited and not scored (`lib/feeds.mjs`); the note names it: retire it there and add a live one. A fix is measured before/after on it, by hand on CI
     (ours alone, 3 runs, ~$0.08); it counts only if the fair score moves. Rivals' scores on it stay frozen from that day: `rounds/fixed/`
     (their judged runs and verdicts); the judge reuses those verdicts and asks only for new answers (`lib/verdict-cache.mjs`).
     `publish=fixed` puts the new runs in place of the same tool's; a side check of an OLDER build stays unpublished (the page shows ours' newest).

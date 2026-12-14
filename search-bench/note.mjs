@@ -64,19 +64,30 @@ export function enginesOf(work) {
   return out;
 }
 
+const SWING = 0.2;   // a round under 80% of the usual number is a fall; less is the search's own swing
 /**
- * note, baseline and last (notes or null), {missing: ["ours p3"], notServed, url} -> the message, Telegram HTML.
+ * Earlier notes, newest last -> {middle, low, high} of ours over the last 6 rounds that ran the same way (rivals' sources off, something found), or null with fewer than 3.
+ * Why (15 Dec 2026, round 49036657241, "369, ▼63 vs the previous run 432" read as an error): each round is one search per person, and which boards a first search reads is found on the web anew
+ * each time, so ours moves by 50-100 jobs on an unchanged search (21 Nov - 12 Dec: 303-432). One round against one round is noise; the middle of the last 6 is not.
+ */
+export function usualOf(notes) {
+  const n = notes.filter(note => note?.rivalsOff && note.tools?.ours?.relevant > 0).slice(-6).map(note => note.tools.ours.relevant).sort((a, b) => a - b);
+  return n.length < 3 ? null : {middle: Math.round((n[(n.length - 1) >> 1] + n[n.length >> 1]) / 2), low: n[0], high: n.at(-1)};
+}
+
+/**
+ * note, baseline and last (notes or null), {missing: ["ours p3"], notServed, url, usual (usualOf)} -> the message, Telegram HTML.
  * Why (12 Nov 2026, owner: "Not very clear to me"; the shape of the form note, chosen via AskUserQuestion, "Yes, this shape"): a verdict line, one line with every tool's number,
  * the searches that found nothing and the biggest moves, and what to know (failed jobs, rivals without data); the per-search table and the build lines are gone.
  */
-export function noteText(note, baseline, last, {missing = [], notServed = [], url = '', paid = []} = {}) {
+export function noteText(note, baseline, last, {missing = [], notServed = [], url = '', paid = [], usual = null} = {}) {
   // Why (12 Nov 2026, owner's Telegram screenshot: "ours 0 relevant of 0 shown, ▼108 vs the previous run 108" after the judge failed on all 10 people): no verdicts is not a 0. Say the judge failed, nothing else.
   if (!Object.keys(note.personas).length && missing.some(m => m.startsWith('judge '))) return [`${CHIP.bad} <b>Job search round not judged</b>: the judge failed, so this round has no numbers`, `⚠️ <b>Missing</b> (a job failed, not a 0): ${esc(missing.join(', '))}`, ...(url ? [link(url)] : [])].join('\n');
   const ours = note.tools.ours, searches = Object.keys(note.personas).length, empty = Object.entries(note.personas).filter(([, p]) => p.relevant === 0);
   // Why (27 Oct 2026, gitar-bot, #9): "ours" runs with the rivals' sources off; the baseline and the notes saved before ran with everything on, so ours is compared only with a reference that has rivalsOff.
   const same = ref => ref?.rivalsOff ? ref.tools.ours : undefined;
   const vs = (ref, label) => { const r = same(ref)?.relevant; return r === undefined ? '' : `${delta(note.tools.ours.relevant, r, 0)} vs ${label} ${r}`; };
-  const ref = same(last) ? last : same(baseline) ? baseline : null, down = ref && ours.relevant < ref.tools.ours.relevant;   // 🟡: down against the nearest reference that ran the same way
+  const ref = same(last) ? last : same(baseline) ? baseline : null, down = usual ? ours.relevant < usual.middle * (1 - SWING) : ref && ours.relevant < ref.tools.ours.relevant;   // 🟡: under the usual number by more than its swing; with too few rounds, down against the nearest reference that ran the same way
   const chip = missing.length || ours.relevant === 0 ? CHIP.bad : down ? CHIP.warn : CHIP.good;
   const versus = ref ? `, ${vs(ref, ref === last ? 'the previous run' : 'baseline')}` : '';
   const lines = [`${chip} <b>Job search: ours ${ours.relevant} relevant of ${ours.found} shown</b>${versus}`];
@@ -87,6 +98,7 @@ export function noteText(note, baseline, last, {missing = [], notServed = [], ur
   lines.push(empty.length ? `⚠️ ${empty.length} of ${searches} searches found nothing: ${empty.slice(0, 4).map(([, p]) => esc(p.label)).join('; ')}${empty.length > 4 ? ' …' : ''}` : `✅ ${searches === 1 ? 'the search' : `all ${searches} searches`} found something`);
   if (moves.length) lines.push(`📈 ${moves.join('; ')}`);
   const info = [];
+  if (usual) info.push(`${down ? 'a real fall, under' : ours.relevant > usual.middle * (1 + SWING) ? 'above' : 'within'} the usual swing (last rounds ${usual.low}–${usual.high}, middle ${usual.middle})`);
   if (!ref) info.push(`no earlier run with the rivals' sources off yet`);
   if (notServed.length) info.push(`no data from the rivals for: ${esc(notServed.join(', '))} (not a failure, not a 0)`);
   if (info.length) lines.push(`ℹ️ ${info.join('; ')}`);
@@ -109,8 +121,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const baseline = arg('baseline') ? noteOf(readRound(arg('baseline')), {labels}) : null;
   const lastDir = arg('last'), lastFile = lastDir && fs.existsSync(lastDir) ? fs.readdirSync(lastDir).filter(f => f.endsWith('.json')).sort().at(-1) : '';
   const last = lastFile ? rj(path.join(lastDir, lastFile)) : null;
+  const usual = usualOf(lastFile ? fs.readdirSync(lastDir).filter(f => f.endsWith('.json')).sort().map(f => rj(path.join(lastDir, f))) : []);
   const unjudged = personas.map((_, i) => i + 1).filter(n => !fs.existsSync(path.join(work, `judged${n}.json`))).map(n => `judge p${n}`);
-  const text = noteText(note, baseline, last, {missing: [...missingNow, ...unjudged], notServed: notServedNow, url: arg('url'), paid: paidOf(work)});
+  const text = noteText(note, baseline, last, {missing: [...missingNow, ...unjudged], notServed: notServedNow, url: arg('url'), paid: paidOf(work), usual});
   // Why (12 Nov 2026): a round the judge did not finish is never the "previous run" of the next one; run 43297527466 saved an all-zero note that the next real round would have been compared with.
   if (arg('out') && unjudged.length) console.log(`note not saved: ${unjudged.length} persona(s) have no verdicts`);
   else if (arg('out')) { fs.mkdirSync(path.dirname(arg('out')), {recursive: true}); fs.writeFileSync(arg('out'), JSON.stringify(note, null, 1) + '\n'); }

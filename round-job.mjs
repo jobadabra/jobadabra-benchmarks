@@ -4,7 +4,7 @@
 // the owner's ~$3 (27 Oct 2026). Ours is priced from its tokens at the round's model (the harness counts Sonnet's price).
 // Usage: node round-job.mjs --tool <browser-use|stagehand|nanobrowser|extension|extension-shipped> --run <n> --forms forms-objective.json --out <dir> --cap 0.30
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import {spawnSync} from 'node:child_process';
-import {AGENT_MODEL, callUsd} from './lib/models.mjs'; import {allFailed} from './lib/round-health.mjs'; import {activeForms} from './lib/forms.mjs';
+import {AGENT_MODEL, callUsd} from './lib/models.mjs'; import {allFailed} from './lib/round-health.mjs'; import {activeForms} from './lib/forms.mjs'; import {GONE, postingGone} from './lib/feeds.mjs';
 
 const arg = (name, dflt) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : dflt; };
 const label = arg('tool'), run = Number(arg('run', 1)), out = arg('out'), cap = Number(arg('cap', 0.3));
@@ -21,6 +21,8 @@ for (const form of order) {
   const dir = path.join(out, String(form.id), label, String(run));
   if (spent >= cap) { rows.push({form: form.id, label, run, notRun: `cap $${cap} reached ($${spent.toFixed(3)})`}); console.log(`round: ${form.id} ${label} run ${run} NOT RUN (cap)`); continue; }
   fs.mkdirSync(dir, {recursive: true});
+  // The same for every tool: a job that was taken down has no form to fill. No visit, no fields.json, so the judge skips it and the note names it with the reason (lib/weekly-note.mjs missingForms).
+  if (await postingGone(form)) { fs.writeFileSync(path.join(dir, 'result.json'), JSON.stringify({tool, url: form.url, error: GONE}, null, 1)); rows.push({form: form.id, label, run, notRun: GONE, error: GONE}); console.log(`round: ${form.id} ${label} run ${run} NOT RUN (${GONE})`); continue; }
   const t0 = Date.now(), p = spawnSync('node', ['run.mjs', tool, form.url, dir, '--no-judge'], {cwd: import.meta.dirname, env, encoding: 'utf8', timeout: 12 * 60 * 1000, maxBuffer: 64 << 20});
   fs.writeFileSync(path.join(dir, 'run.log'), `${p.stdout || ''}\n--- stderr ---\n${p.stderr || ''}`);
   let r = {}; try { r = JSON.parse(fs.readFileSync(path.join(dir, 'result.json'), 'utf8')); } catch { r = {error: `no result (exit ${p.status}${p.error ? `, ${p.error.code}` : ''})`}; }
