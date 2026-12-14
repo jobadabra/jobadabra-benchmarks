@@ -10,6 +10,7 @@ Usage (on CI only, by hand: .github/workflows/search-rivals.yml): python3 rivals
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -45,9 +46,26 @@ JOOBLE_PAGE = 50   # asked per page; Jooble may return fewer, so the loop stops 
 JOOBLE_MAX_CALLS = 5   # a persona's key has 100 calls a day: never a retry loop
 
 
+PASSING = (400, 500, 502, 503, 504)
+WAITS = (5, 20)   # seconds before each new try
+
+
+def read(req, timeout=60):
+    """The JSON answer, asked again after a passing error, at most twice; a refusal (401, 403) or a slow-down (429, or a 503 that names its wait) is never asked again.
+    Why (12 Dec 2026, rounds 48902427191 and 49036657241): Adzuna answered 503 for 3 of 10 people and EURES 400 for 6 of 10, while the same kind of request was answered for the others in that
+    minute and again later; one such answer marked the person's rival as failed and the whole round red."""
+    for wait in (*WAITS, None):
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=timeout))
+        except urllib.error.HTTPError as error:
+            if wait is None or error.code not in PASSING or (error.headers and error.headers.get('Retry-After')):
+                raise
+            time.sleep(wait)
+
+
 def post(url, body):
     req = urllib.request.Request(url, json.dumps(body).encode(), {'content-type': 'application/json', 'accept': 'application/json', 'user-agent': 'jobadabra-benchmarks'})
-    return json.load(urllib.request.urlopen(req, timeout=60))
+    return read(req)
 
 
 def eures(p):
@@ -92,7 +110,7 @@ def adzuna(p):
     rows = []
     for page in (1, 2):
         q = urllib.parse.urlencode({'app_id': os.environ['ADZUNA_APP_ID'], 'app_key': os.environ['ADZUNA_APP_KEY'], 'what': p['title'], 'where': p['city'], 'results_per_page': 50})
-        data = json.load(urllib.request.urlopen(f'https://api.adzuna.com/v1/api/jobs/{cc}/search/{page}?{q}', timeout=60))
+        data = read(f'https://api.adzuna.com/v1/api/jobs/{cc}/search/{page}?{q}')
         rows += [{'tool': 'adzuna', 'title': j.get('title') or '', 'company': (j.get('company') or {}).get('display_name') or '',
                   'location': (j.get('location') or {}).get('display_name') or '', 'provider': 'Adzuna', 'found': data.get('count')} for j in data.get('results', [])]
         if len(data.get('results', [])) < 50:

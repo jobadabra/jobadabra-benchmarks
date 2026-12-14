@@ -2,7 +2,7 @@
 // previous run and the baseline; a failed job is said, not shown as 0; only counts and persona labels, never a job.
 import test from 'node:test'; import assert from 'node:assert/strict';
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
-import {enginesOf, noteOf, noteText, paidOf} from '../search-bench/note.mjs';
+import {enginesOf, noteOf, noteText, paidOf, usualOf} from '../search-bench/note.mjs';
 const job = (tool, role, place, title = 'Zzyx Role') => ({tool, title, company: 'Co', location: 'Town', role, place});
 
 test('ours against the previous run and the baseline, rivals ranked, a line per persona, missing jobs named', () => {
@@ -97,4 +97,14 @@ test('mixed AI: the calls each engine answered are counted from the relay lines 
   assert.match(noteText(mixed, null, null), /^🤖 <b>Mixed AI<\/b> \(not like-for-like with the Claude-only rounds\): claude 2 calls · codex 1 calls$/m);
   assert.doesNotMatch(noteText(noteOf({1: [job('ours', 'yes', 'yes')]}, {round: 'r', engines: {claude: 5}}), null, null), /Mixed AI/);
   assert.equal('engines' in noteOf({}, {round: 'r'}), false);
+});
+
+// 15 Dec 2026, round 49036657241: "369, ▼63 vs the previous run 432" read as an error, on a search nothing had changed.
+test('a move inside the usual swing is not a fall; a round far under it is', () => {
+  const round = relevant => ({rivalsOff: true, tools: {ours: {relevant}}, personas: {}}), past = [400, 303, 318, 369, 418, 180, 394, 432].map(round), usual = usualOf(past);
+  assert.deepEqual(usual, {middle: 382, low: 180, high: 432}, 'the last 6');
+  const say = relevant => noteText({round: 'r', tools: {ours: {relevant, found: 508}}, personas: {1: {label: 'A', relevant, found: 508}}}, null, round(432), {usual});
+  assert.match(say(369), /^🟢 .*▼63 vs the previous run 432$/m); assert.match(say(369), /within the usual swing \(last rounds 180–432, middle 382\)/);
+  assert.match(say(180), /^🟡 /); assert.match(say(180), /a real fall/);
+  assert.equal(usualOf(past.slice(0, 2)), null, 'too few rounds: compared with the previous one, as before'); assert.equal(usualOf([round(400), round(0), {tools: {ours: {relevant: 9}}}, round(300)]), null);
 });
