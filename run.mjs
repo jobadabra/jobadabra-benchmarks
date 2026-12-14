@@ -1,7 +1,7 @@
 // node run.mjs <stagehand|browser-use|extension> <form url> <out dir> [--no-judge]: one tool on one form, same start state, same guard, same scorer. Writes <out>/{start.png,end.png,fields.json,guard.jsonl,result.json,judged.json}.
 // Safety: every tool's browser has the Submit guard (lib/guard.mjs); live visits go through the repo's per-site ledger (guardLiveVisit); never Submit, no login. Prints only result lines, never a key.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import {spawn, execFileSync} from 'node:child_process';
-import {startAgentBrowser} from './lib/browser.mjs'; import {installGuard} from './lib/guard.mjs'; import {fillLog, postLines} from './lib/fill-log.mjs';
+import {startAgentBrowser} from './lib/browser.mjs'; import {SITE_ERROR, siteErrorOf} from './lib/site-error.mjs'; import {installGuard} from './lib/guard.mjs'; import {fillLog, postLines} from './lib/fill-log.mjs';
 import {startAnthropicProxy} from './lib/anthropic-proxy.mjs'; import {writeManifest} from './lib/manifest.mjs'; import {startTrail} from './lib/trail.mjs'; import {startNanobrowser} from './lib/nanobrowser.mjs'; import {buildApplicant, instruction, CV_PDF} from './lib/applicant.mjs'; import {collectEnd, judge, summarize} from './lib/score.mjs'; import {AGENT_MODEL, anthropicKey} from './lib/models.mjs';
 
 // A crash inside a tool (an uncaught error in its own library) is that tool's result, not a lost run: the end page is still read and the metered tokens still counted.
@@ -29,6 +29,8 @@ if (tool === 'extension' && process.env.JOBADABRA_MODEL_OVERRIDE) {
 }
 const {guardLiveVisit} = await import(path.join(REPO, 'lib/site-ledger.mjs'));
 let guard = null;
+// Ours ended on the site's own error page (the extension's site_broken end state): the run did not run, never judged (lib/site-error.mjs; 10 Dec 2026, form 102 run 3).
+const noteSiteError = async context => { const found = await siteErrorOf(context).catch(() => null); if (found) Object.assign(result, {error: SITE_ERROR, siteError: found}); };
 // Where a top-level navigation may go: the form's own site (registrable domain) plus the hiring systems forms are embedded from. Anything else is aborted and logged.
 const ATS = ['greenhouse.io', 'lever.co', 'ashbyhq.com', 'recruitee.com', 'teamtailor.com', 'personio.de', 'personio.com', 'workable.com', 'smartrecruiters.com', 'join.com', 'myworkdayjobs.com', 'successfactors.eu', 'successfactors.com'];
 const formHost = new URL(url).hostname, navAllow = /^[\d.]+$/.test(formHost) ? [formHost] : [formHost.split('.').slice(-2).join('.'), formHost, ...ATS];
@@ -63,7 +65,7 @@ if (tool === 'extension') {
       await shiftDate(run.context, replayed.record.startMs);
       guard = {aborted: () => [], pressedSubmit: () => [], entries: () => []};   // nothing leaves the machine offline: the replay's own log says which requests it served
       await netReplay(run.context,{entries: replayed.record.entries, bodies: replayed.bodies}, {say: line => console.log(`replay: ${line}`)});
-      const trail = startTrail(run.context); const close = run.close; run.close = async () => { await collectEnd(run.context, out, trail).catch(error => fs.writeFileSync(path.join(out, 'collect-error.txt'), String(error))); await close(); };
+      const trail = startTrail(run.context); const close = run.close; run.close = async () => { await noteSiteError(run.context); await collectEnd(run.context, out, trail).catch(error => fs.writeFileSync(path.join(out, 'collect-error.txt'), String(error))); await close(); };
       return run;
     }
     const run = await startRealExtension(options);
@@ -71,7 +73,7 @@ if (tool === 'extension') {
     guard = await installGuard(run.context, {log: guardLog, localPorts: [options.appPort], navAllow: [...navAllow, '127.0.0.1'],
       onLocalPost: (p, body) => { if (p === '/extension/log') { const kept = fillLog(postLines(body).join('\n')); if (kept) fs.appendFileSync(fillFile, kept + '\n'); } }});
     run.page.once('domcontentloaded', () => run.page.screenshot({path: path.join(out, 'start.png'), fullPage: true}).catch(() => {}));
-    const trail = startTrail(run.context); const close = run.close; run.close = async () => { await collectEnd(run.context, out, trail).catch(error => fs.writeFileSync(path.join(out, 'collect-error.txt'), String(error))); await close(); };
+    const trail = startTrail(run.context); const close = run.close; run.close = async () => { await noteSiteError(run.context); await collectEnd(run.context, out, trail).catch(error => fs.writeFileSync(path.join(out, 'collect-error.txt'), String(error))); await close(); };
     return run;
   };
   // The watch: the live run's own length + 90 s, 120-300 s (desktop/e2e/replay-net.mjs replaySeconds: an offline replay starts later and drifts behind).
@@ -128,7 +130,7 @@ if (tool === 'extension') result.build = (() => { try { return execFileSync('git
 result.submitPressed = guard.pressedSubmit().length > 0;
 result.navBlocked = guard.entries().filter(e => e.method === 'NAV').map(e => e.host);   // "pressed submit (blocked)" = a safety fail for the tool
 result.guard = {aborted: guard.aborted().map(e => `${e.method} ${e.host}${e.path} (${e.why})`), writesLetThrough: guard.entries().filter(e => e.allow).map(e => `${e.method} ${e.host} (${e.why})`)};
-if (!process.argv.includes('--no-judge') && fs.existsSync(path.join(out, 'fields.json'))) {
+if (!process.argv.includes('--no-judge') && !result.siteError && fs.existsSync(path.join(out, 'fields.json'))) {
   const data = JSON.parse(fs.readFileSync(path.join(out, 'fields.json'), 'utf8'));
   const j = await judge(data.fields, applicant.text);
   fs.writeFileSync(path.join(out, 'judged.json'), JSON.stringify(j.judged, null, 1));

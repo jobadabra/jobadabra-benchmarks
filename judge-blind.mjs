@@ -14,6 +14,7 @@
 // its older verdicts are asked again once (lib/verdict-cache.mjs).
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import os from 'node:os'; import {execFileSync} from 'node:child_process';
 import {summarize} from './lib/score.mjs'; import {factsOf} from './lib/facts.mjs'; import {markTwins} from './lib/holds.mjs'; import {cachedVerdicts, UNANSWERABLE_RULE} from './lib/verdict-cache.mjs';
+import {skippedRun} from './lib/site-error.mjs';
 
 const [round] = process.argv.slice(2), SEED = process.argv.includes('--seed') ? process.argv[process.argv.indexOf('--seed') + 1] : 'blind-2026-10-27', DRY = process.argv.includes('--dry'), FRESH = process.argv.includes('--fresh');
 const keyOf = f => crypto.createHash('sha256').update(JSON.stringify([f.question, f.type, (f.options || []).slice(0, 12), String(f.value ?? '')])).digest('hex').slice(0, 16);
@@ -41,7 +42,7 @@ function askPlan(prompt) {
 
 const runsOf = form => fs.readdirSync(form, {withFileTypes: true}).filter(d => d.isDirectory()).flatMap(tool =>
   fs.readdirSync(path.join(form, tool.name), {withFileTypes: true}).filter(d => d.isDirectory()).map(run => path.join(form, tool.name, run.name)))
-  .filter(dir => fs.existsSync(path.join(dir, 'fields.json')));
+  .filter(dir => fs.existsSync(path.join(dir, 'fields.json')) && !skippedRun(dir));   // a run that ended on the site's own error did not run: never judged (lib/site-error.mjs)
 
 // --cases <file>: replays the judge's fixed case set (judge-cases.json) and exits 1 on any verdict it no longer gives. Why (27 Oct 2026, owner's
 // rule "a prompt change adds its case to the fixed set" and "any prompt change replays the whole set"): a rule written for one case must not
